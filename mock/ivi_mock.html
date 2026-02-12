@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IVI System Mock</title>
+    <style>
+        body { font-family: Arial; background: #1a1a1a; color: white; padding: 20px; }
+        .screen { display: none; padding: 20px; }
+        .screen.active { display: block; }
+        button { background: #4CAF50; color: white; padding: 15px; margin: 10px; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background: #45a049; }
+        input { padding: 10px; margin: 10px; font-size: 14px; }
+        .status { background: #333; padding: 15px; margin: 10px; border-radius: 5px; }
+        h2 { color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <h1>🚗 IVI System Dashboard</h1>
+    
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen active">
+        <button id="nav-button" onclick="showScreen('navigation')">Navigation</button>
+        <button id="radio-button" onclick="showScreen('radio')">Radio</button>
+        <button id="climate-button" onclick="showScreen('climate')">Climate</button>
+        <button id="media-button" onclick="showScreen('media')">Media</button>
+        <button id="bluetooth-button" onclick="showScreen('bluetooth')">Bluetooth</button>
+    </div>
+    
+    <!-- Navigation Screen -->
+    <div id="navigation" class="screen">
+        <h2>Navigation</h2>
+        <input id="destination" placeholder="Enter destination">
+        <button id="search-btn" onclick="calculateRoute()">Search</button>
+        <div id="route-info" style="display:none;" class="status">Route calculated: 15 min, 8 km</div>
+        <button onclick="showScreen('main-menu')">Back</button>
+    </div>
+    
+    <!-- Radio Screen -->
+    <div id="radio" class="screen">
+        <h2>Radio</h2>
+        <input id="frequency" placeholder="Frequency (e.g., 98.5)">
+        <button id="tune-btn" onclick="tuneRadio()">Tune</button>
+        <div id="station-name" class="status">No station</div>
+        <button onclick="showScreen('main-menu')">Back</button>
+    </div>
+    
+    <!-- Climate Screen -->
+    <div id="climate" class="screen">
+        <h2>Climate Control</h2>
+        <input id="temperature" placeholder="Temperature (°C)" type="number">
+        <div>
+            <button data-fan-speed="1" onclick="setFan(1)">Fan 1</button>
+            <button data-fan-speed="2" onclick="setFan(2)">Fan 2</button>
+            <button data-fan-speed="3" onclick="setFan(3)">Fan 3</button>
+        </div>
+        <div id="climate-status" style="display:none;" class="status">Climate updated</div>
+        <button onclick="showScreen('main-menu')">Back</button>
+    </div>
+    
+    <!-- Media Screen -->
+    <div id="media" class="screen">
+        <h2>Media Player</h2>
+        <button onclick="selectSource('USB')">USB</button>
+        <button onclick="selectSource('Bluetooth')">Bluetooth</button>
+        <div id="song-list" style="display:none;">
+            <div data-song="song1.mp3" onclick="playSong('song1.mp3')">▶ Song 1</div>
+            <div data-video="demo.mp4" onclick="playVideo('demo.mp4')">▶ Demo Video</div>
+        </div>
+        <div id="audio-player" data-status="stopped" class="status">
+            Status: Stopped
+            <button id="pause-btn" onclick="pauseAudio()">Pause</button>
+        </div>
+        <div id="video-player" data-status="stopped" data-resolution="1920x1080" class="status" style="display:none;">
+            Video Status: Stopped
+        </div>
+        <button onclick="showScreen('main-menu')">Back</button>
+    </div>
+    
+    <!-- Bluetooth Screen -->
+    <div id="bluetooth" class="screen">
+        <h2>Bluetooth</h2>
+        <button id="scan-btn" onclick="scanDevices()">Scan for Devices</button>
+        <div id="device-list" style="display:none;">
+            <div onclick="pairDevice('My Phone')">My Phone</div>
+            <div onclick="pairDevice('Tablet')">Tablet</div>
+        </div>
+        <div id="paired-status" style="display:none;" class="status">Not connected</div>
+        <div style="margin-top: 20px;">
+            <input id="phone-number" placeholder="Phone number">
+            <button id="call-btn" onclick="makeCall()">Call</button>
+            <button id="end-call-btn" onclick="endCall()" style="display:none;">End Call</button>
+        </div>
+        <div id="call-status" style="display:none;" class="status">No call</div>
+        <div id="audio-output" data-route="phone" style="display:none;"></div>
+        <button onclick="showScreen('main-menu')">Back</button>
+    </div>
+    
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+        
+        function calculateRoute() {
+            document.getElementById('route-info').style.display = 'block';
+        }
+        
+        function tuneRadio() {
+            const freq = document.getElementById('frequency').value;
+            document.getElementById('station-name').textContent = freq === '98.5' ? 'FM Radio' : 'Unknown Station';
+        }
+        
+        function setFan(speed) {
+            document.getElementById('climate-status').style.display = 'block';
+        }
+        
+        function selectSource(source) {
+            document.getElementById('song-list').style.display = 'block';
+        }
+        
+        function playSong(song) {
+            const player = document.getElementById('audio-player');
+            player.setAttribute('data-status', 'playing');
+            player.innerHTML = 'Status: Playing ' + song + '<button id="pause-btn" onclick="pauseAudio()">Pause</button>';
+        }
+        
+        function pauseAudio() {
+            const player = document.getElementById('audio-player');
+            player.setAttribute('data-status', 'paused');
+        }
+        
+        function playVideo(video) {
+            const player = document.getElementById('video-player');
+            player.style.display = 'block';
+            player.setAttribute('data-status', 'playing');
+            player.textContent = 'Video Status: Playing ' + video;
+        }
+        
+        function scanDevices() {
+            document.getElementById('device-list').style.display = 'block';
+        }
+        
+        function pairDevice(device) {
+            const status = document.getElementById('paired-status');
+            status.style.display = 'block';
+            status.textContent = 'Connected';
+        }
+        
+        function makeCall() {
+            const status = document.getElementById('call-status');
+            status.style.display = 'block';
+            status.textContent = 'Call Active';
+            document.getElementById('end-call-btn').style.display = 'inline-block';
+            document.getElementById('audio-output').setAttribute('data-route', 'car-speakers');
+        }
+        
+        function endCall() {
+            document.getElementById('call-status').style.display = 'none';
+            document.getElementById('end-call-btn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

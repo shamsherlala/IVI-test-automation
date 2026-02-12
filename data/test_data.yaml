@@ -1,0 +1,82 @@
+# IVI Test Data Configuration
+
+system:
+  base_url: "C:/Users/dell/Desktop/Shamsher/test automation/Test Automation/mock/ivi_mock.html"
+  browser: chromium
+  timeout: 5s
+
+users:
+  admin:
+    username: admin
+    password: admin123
+    role: Administrator
+    features:
+      - navigation
+      - radio
+      - climate
+      - media
+      - bluetooth
+  
+  driver:
+    username: driver
+    password: driver123
+    role: Driver
+    features:
+      - navigation
+      - radio
+      - climate
+  
+  guest:
+    username: guest
+    password: guest123
+    role: Guest
+    features:
+      - radio
+      - media
+
+navigation:
+  destinations:
+    - name: Home
+      address: "123 Main St"
+      expected_time: "15 min"
+    - name: Work
+      address: "456 Office Blvd"
+      expected_time: "25 min"
+    - name: Grocery
+      address: "789 Market Ave"
+      expected_time: "10 min"
+
+radio:
+  fm_stations:
+    - frequency: "98.5"
+      name: "FM Radio"
+      type: FM
+    - frequency: "101.1"
+      name: "Rock Station"
+      type: FM
+  
+  am_stations:
+    - frequency: "1020"
+      name: "News Radio"
+      type: AM
+
+climate:
+  test_scenarios:
+    - temperature: 18
+      fan_speed: 1
+      mode: AUTO
+    - temperature: 22
+      fan_speed: 2
+      mode: AUTO
+    - temperature: 26
+      fan_speed: 3
+      mode: MANUAL
+
+bluetooth:
+  devices:
+    - name: "My Phone"
+      type: smartphone
+      features: [calling, music]
+    - name: "My Tablet"
+      type: tablet
+      features: [music]

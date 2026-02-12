@@ -1,0 +1,42 @@
+# Robot Framework outputs
+output.xml
+log.html
+report.html
+*.png
+selenium-screenshot-*.png
+
+# Results folder
+results/
+**/results/
+
+# Python
+__pycache__/
+*.py[cod]
+*~
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node modules (for Playwright)
+node_modules/
+package-lock.json
+
+# Temporary files
+temp_data.csv
+*.tmp
+*.bak
