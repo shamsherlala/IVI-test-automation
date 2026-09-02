@@ -3,7 +3,7 @@
 system:
   base_url: "C:/Users/dell/Desktop/Shamsher/test automation/Test Automation/mock/ivi_mock.html"
   browser: chromium
-  headles: true
+  headless: true
   timeout: 5s
 
 users:
