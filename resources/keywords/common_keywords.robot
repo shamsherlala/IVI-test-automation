@@ -11,7 +11,7 @@ Load Test Data
 
 Open IVI System
     ${config}=    Load Test Data
-    New Browser    ${config}[system][browser]    headless=False
+    New Browser    ${config}[system][browser]    headless=True
     New Page       ${config}[system][base_url]
     Wait For Load State    networkidle
 
