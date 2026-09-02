@@ -1,0 +1,30 @@
+name: Run IVI Tests
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install robotframework robotframework-browser
+
+      - name: Install Playwright browsers
+        run: rfbrowser init
+
+      - name: Run tests
+        run: robot --outputdir results tests/
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: results/
