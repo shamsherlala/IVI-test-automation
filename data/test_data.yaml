@@ -1,8 +1,9 @@
 # IVI Test Data Configuration
 
 system:
-  base_url: "C:/Users/dell/Desktop/Shamsher/test automation/Test Automation/mock/ivi_mock.html"
+  base_url: "mock/ivi_mock.html"
   browser: chromium
+  headless: true
   timeout: 5s
 
 users:
