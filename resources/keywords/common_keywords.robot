@@ -12,7 +12,7 @@ Load Test Data
 Open IVI System
     ${config}=    Load Test Data
     New Browser    ${config}[system][browser]    headless=True
-    New Page       ${config}[system][base_url]
+    New Page       file://${EXECDIR}/${config}[system][base_url]
     Wait For Load State    networkidle
 
 Close IVI System
